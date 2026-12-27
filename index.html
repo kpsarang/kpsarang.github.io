@@ -344,13 +344,13 @@ html[lang=en] .sched>div{grid-template-columns:12.5em minmax(0,1fr) auto}
 .leads div:first-child{border-top:0}
 .leads dt{font-weight:600;font-size:16px}
 .leads dd{margin:0;font-size:15px;color:var(--mute)}
-.leads dd.lw{color:var(--blue);font-weight:500}
+.leads dd.lw{color:var(--blue);font-weight:500;word-break:keep-all}
 .obtn{font:500 15px var(--sans);color:var(--blue);background:var(--tint-blue);border:0;border-radius:4px;padding:6px 13px;min-height:44px;cursor:pointer}
 .obtn:hover{background:var(--fill);color:#fff}
 .leads.teams div{padding:0}
 .tbtn{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;text-align:left;background:none;border:0;padding:11px 0;cursor:pointer;color:inherit;font:inherit}
 .tbtn dt,.tbtn dd{grid-column:1}
-.tbtn .tgo{grid-column:2;grid-row:1/3;align-self:center;font-size:22px;color:var(--mute)}
+.tbtn .tgo{grid-column:2;grid-row:1/4;align-self:center;font-size:22px;color:var(--mute)}
 .tbtn:hover dt,.tbtn:hover .tgo{color:var(--blue)}
 
 /* 온라인 헌금 */
@@ -444,6 +444,7 @@ html[lang=en] #cmap text.mch{font-size:15px}
 #o-close,#t-close,#q-close{width:44px;height:44px;border:0;border-radius:var(--r);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;flex:none}
 #o-close:hover,#t-close:hover,#q-close:hover{color:var(--blue)}
 .twhen{color:var(--blue);font-weight:500;font-size:16px;margin-top:2px}
+.tlead{font-weight:500;font-size:16px;margin-top:2px}
 .tphoto{border-radius:var(--r);overflow:hidden;background:var(--panel);aspect-ratio:16/10}
 .tphoto img{width:100%;height:100%;object-fit:cover;display:block}
 .tph{height:100%;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--mute);font-size:16px}
@@ -1067,7 +1068,7 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
 
 <div id="tdlg" role="dialog" aria-modal="true" aria-labelledby="t-title">
   <div class="obox tbox">
-    <div class="ohead"><div><h3 id="t-title"></h3><div class="twhen" id="t-when"></div></div><button type="button" id="t-close" aria-label="닫기">✕</button></div>
+    <div class="ohead"><div><h3 id="t-title"></h3><div class="twhen" id="t-when"></div><div class="tlead" id="t-lead" hidden></div></div><button type="button" id="t-close" aria-label="닫기">✕</button></div>
     <div class="tphoto" id="t-photo"></div>
     <div class="thumbs" id="t-thumbs"></div>
     <p class="tintro" id="t-intro"></p>
@@ -1173,7 +1174,10 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
     '오영민':'Oh Yeong-min (오영민)',
     '권효안':'Kwon Hyo-an (권효안)',
     '설효훈':'Seol Hyo-hun (설효훈)',
-    '김종호':'Kim Jong-ho (김종호)'
+    '김종호':'Kim Jong-ho (김종호)',
+    '최정묵':'Choi Jeong-muk (최정묵)',
+    '김원태':'Kim Won-tae (김원태)',
+    '한후':'Han Hu (한후)'
   };
   const fill = x => String(x).replace(/\{(church|pastor|denom)\}/g, (m,k) => EN[k]).replace(/\{n:([^}]+)\}/g, (m,k) => NAMES[k] || k);
   let LANG = 'ko';
@@ -1399,7 +1403,7 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
 
   const groups = [
     {h:'예배부', p:'말씀과 찬양으로 예배를 섬깁니다.', l:['설교말씀','간증','특송'], i:'cross', c:'blue', hE:`Worship Ministry`, pE:`We serve in worship through the Word and praise.`, lE:[`Sermons`, `Testimonies`, `Special songs`]},
-    {h:'찬양부', p:'찬양팀과 찬양대, 중창단이 예배마다 찬양으로 섬깁니다.', head:['부장 김민이 집사','010-4936-0038'], teams:true, l:[], leads:[['싯딤나무','주일 1부 예배'],['많은물소리','주일 2부 예배'],['스탠드펌','주일 3부 예배'],['수요예배 찬양팀','수요예배'],['금요기도회 찬양팀','금요 철야기도회'],['시온찬양대','찬양대'],['한나중창단','중창단']], i:'music', c:'pink', hE:`Praise Ministry`, pE:`Worship teams, a choir and an ensemble serve with praise at every service.`, headE:[`Director: Deacon {n:김민이}`, `010-4936-0038`], leadsE:[[`Shittim Tree`, `Sunday 1st Service`], [`Many Waters`, `Sunday 2nd Service`], [`Stand Firm`, `Sunday 3rd Service`], [`Wednesday Worship Team`, `Wednesday Service`], [`Friday Prayer Worship Team`, `Friday Night Prayer`], [`Zion Choir`, `Choir`], [`Hannah Ensemble`, `Ensemble`]]},
+    {h:'찬양부', p:'찬양팀과 찬양대, 중창단이 예배마다 찬양으로 섬깁니다.', head:['부장 김민이 집사','010-4936-0038'], teams:true, l:[], leads:[['싯딤나무','주일 1부 예배','찬양리더 이수희 장로'],['많은물소리','주일 2부 예배','찬양리더 최정묵 집사'],['스탠드펌','주일 3부 예배','찬양리더 김원태 청년'],['수요예배 찬양팀','수요예배','찬양리더 이수희 장로'],['금요기도회 찬양팀','금요 철야기도회','찬양리더 한후 청년'],['시온찬양대','찬양대'],['한나중창단','중창단']], i:'music', c:'pink', hE:`Praise Ministry`, pE:`Worship teams, a choir and an ensemble serve with praise at every service.`, headE:[`Director: Deacon {n:김민이}`, `010-4936-0038`], leadsE:[[`Shittim Tree`, `Sunday 1st Service`, `Worship leader: Elder {n:이수희}`], [`Many Waters`, `Sunday 2nd Service`, `Worship leader: Deacon {n:최정묵}`], [`Stand Firm`, `Sunday 3rd Service`, `Worship leader: {n:김원태}`], [`Wednesday Worship Team`, `Wednesday Service`, `Worship leader: Elder {n:이수희}`], [`Friday Prayer Worship Team`, `Friday Night Prayer`, `Worship leader: {n:한후}`], [`Zion Choir`, `Choir`], [`Hannah Ensemble`, `Ensemble`]]},
     {h:'성도의 교제', p:'새가족을 맞고 삶을 나눕니다.', l:['새가족','큐티 나눔','말씀 훈련','교회 행사'], i:'people', c:'green', hE:`Fellowship`, pE:`We welcome newcomers and share life together.`, lE:[`Newcomers`, `Quiet time sharing`, `Discipleship training`, `Church events`]},
     {h:'순모임', p:'가까운 성도들이 작은 모임으로 만나 말씀과 삶을 나누고 서로를 위해 기도합니다.', l:['소그룹','말씀 나눔','중보기도'], i:'home', c:'blue', hE:`Small Groups`, pE:`Members who live nearby meet in small groups to share the Word and life and pray for one another.`, lE:[`Small groups`, `Bible sharing`, `Intercessory prayer`]},
     {h:'남녀전도회', p:'세대별로 모여 기도하고 섬깁니다. 1여전도회는 1969년 이전 출생(1969년생 포함), 2여전도회는 1970년 이후 출생 여성도로 구성됩니다.', l:['남전도회','1여전도회','2여전도회'], i:'heart', c:'pink', hE:`Men’s & Women’s Mission Societies`, pE:`Members gather by generation to pray and serve. The 1st Women’s Society is for women born in 1969 or earlier; the 2nd is for women born in 1970 or later.`, lE:[`Men’s Society`, `1st Women’s Society`, `2nd Women’s Society`]},
@@ -1422,26 +1426,26 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
     const leads = en && g.leadsE ? g.leadsE.map(r => r.map(fill)) : g.leads;
     const ls = en && g.lE ? g.lE.map(fill) : g.l;
     return `<div class="group"><div class="ic" style="background:${tint[g.c][0]}">${svg(g.i,tint[g.c][1])}</div>
-     <h3>${L(g.h,g.hE)}</h3><p>${L(g.p,g.pE)}</p>${head ? `<div class="ghead"><b>${head[0]}</b>${head[1] ? `<a href="tel:${head[1]}">${head[1]}</a>` : ''}</div>` : ''}${leads ? `<dl class="leads${g.teams?' teams':''}">${leads.map(([d,n,w],j)=> g.teams ? `<div><button type="button" class="tbtn" data-t="${g.leads[j][0]}"><dt>${d}</dt><dd>${n}</dd><span class="tgo" aria-hidden="true">›</span></button></div>` : `<div><dt>${d}</dt><dd>${n}</dd>${w ? `<dd class="lw">${w}</dd>` : ''}</div>`).join('')}</dl>` : ''}<ul>${g.l.map((x,j)=> officers[x]
+     <h3>${L(g.h,g.hE)}</h3><p>${L(g.p,g.pE)}</p>${head ? `<div class="ghead"><b>${head[0]}</b>${head[1] ? `<a href="tel:${head[1]}">${head[1]}</a>` : ''}</div>` : ''}${leads ? `<dl class="leads${g.teams?' teams':''}">${leads.map(([d,n,w],j)=> g.teams ? `<div><button type="button" class="tbtn" data-t="${g.leads[j][0]}"><dt>${d}</dt><dd>${n}</dd>${w ? `<dd class="lw">${w}</dd>` : ''}<span class="tgo" aria-hidden="true">›</span></button></div>` : `<div><dt>${d}</dt><dd>${n}</dd>${w ? `<dd class="lw">${w}</dd>` : ''}</div>`).join('')}</dl>` : ''}<ul>${g.l.map((x,j)=> officers[x]
        ? `<li><button type="button" class="obtn" data-o="${x}">${en ? ls[j] + ' officers' : x + ' 임원진'} ›</button></li>`
        : `<li>${ls[j]}</li>`).join('')}</ul></div>`; }).join(''); };
   drawGroups();
 
-  // 찬양팀 소개 — intro에 소개 글, photos에 사진 파일 이름을 넣으면 됩니다
+  // 찬양팀 소개 — leader에 찬양리더(위 groups의 leads·leadsE, 아래 TEAM_EN의 l도 함께), intro에 소개 글, photos에 사진 파일 이름을 넣으면 됩니다
   const teams = {
-    '싯딤나무':        {when:'주일 1부 예배', intro:'', photos:[]},
-    '많은물소리':      {when:'주일 2부 예배', intro:'', photos:[]},
-    '스탠드펌':        {when:'주일 3부 예배', intro:'', photos:[]},
-    '수요예배 찬양팀': {when:'수요예배', intro:'', photos:[]},
-    '금요기도회 찬양팀':{when:'금요 철야기도회', intro:'', photos:[]},
+    '싯딤나무':        {when:'주일 1부 예배', leader:'찬양리더 이수희 장로', intro:'', photos:[]},
+    '많은물소리':      {when:'주일 2부 예배', leader:'찬양리더 최정묵 집사', intro:'', photos:[]},
+    '스탠드펌':        {when:'주일 3부 예배', leader:'찬양리더 김원태 청년', intro:'', photos:[]},
+    '수요예배 찬양팀': {when:'수요예배', leader:'찬양리더 이수희 장로', intro:'', photos:[]},
+    '금요기도회 찬양팀':{when:'금요 철야기도회', leader:'찬양리더 한후 청년', intro:'', photos:[]},
     '시온찬양대':      {when:'찬양대', intro:'', photos:[]},
     '한나중창단':      {when:'중창단', intro:'', photos:[]}
   };
   const tdlg = document.getElementById('tdlg');
   let tLast = null, tCur = null;
   // 찬양팀 영어 이름: introE에 영어 소개 글을 넣으면 영어판에 나옵니다
-  const TEAM_EN = {'싯딤나무':{n:'Shittim Tree',w:'Sunday 1st Service'},'많은물소리':{n:'Many Waters',w:'Sunday 2nd Service'},'스탠드펌':{n:'Stand Firm',w:'Sunday 3rd Service'},
-    '수요예배 찬양팀':{n:'Wednesday Worship Team',w:'Wednesday Service'},'금요기도회 찬양팀':{n:'Friday Prayer Worship Team',w:'Friday Night Prayer'},'시온찬양대':{n:'Zion Choir',w:'Choir'},'한나중창단':{n:'Hannah Ensemble',w:'Ensemble'}};
+  const TEAM_EN = {'싯딤나무':{n:'Shittim Tree',w:'Sunday 1st Service',l:'Worship leader: Elder {n:이수희}'},'많은물소리':{n:'Many Waters',w:'Sunday 2nd Service',l:'Worship leader: Deacon {n:최정묵}'},'스탠드펌':{n:'Stand Firm',w:'Sunday 3rd Service',l:'Worship leader: {n:김원태}'},
+    '수요예배 찬양팀':{n:'Wednesday Worship Team',w:'Wednesday Service',l:'Worship leader: Elder {n:이수희}'},'금요기도회 찬양팀':{n:'Friday Prayer Worship Team',w:'Friday Night Prayer',l:'Worship leader: {n:한후}'},'시온찬양대':{n:'Zion Choir',w:'Choir'},'한나중창단':{n:'Hannah Ensemble',w:'Ensemble'}};
   const tShow = k => {
     const t = teams[tCur], box = document.getElementById('t-photo');
     box.innerHTML = t.photos.length ? `<img src="${t.photos[k]}" alt="${tCur} ${L('사진','photo')} ${k+1}">` :
@@ -1452,6 +1456,8 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
     tLast = document.activeElement; tCur = name; const t = teams[name], te = LANG==='en' ? TEAM_EN[name] : null;
     document.getElementById('t-title').textContent = te ? te.n : name;
     document.getElementById('t-when').textContent = te ? te.w : t.when;
+    const tl = document.getElementById('t-lead'), lt = te ? fill(te.l || '') : (t.leader || '');
+    tl.textContent = lt; tl.hidden = !lt;
     const intro = document.getElementById('t-intro'), it = te ? (te.introE || '') : t.intro;
     intro.textContent = it || L('팀 소개 글을 준비 중입니다.', 'Team introduction coming soon.');
     intro.classList.toggle('empty', !it);
