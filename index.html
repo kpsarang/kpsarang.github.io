@@ -1169,7 +1169,11 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
     '김형탁':'Kim Hyeong-tak (김형탁)',
     '신규태':'Shin Gyu-tae (신규태)',
     '신현주':'Shin Hyeon-ju (신현주)',
-    '전용호':'Jeon Yong-ho (전용호)'
+    '전용호':'Jeon Yong-ho (전용호)',
+    '오영민':'Oh Yeong-min (오영민)',
+    '권효안':'Kwon Hyo-an (권효안)',
+    '설효훈':'Seol Hyo-hun (설효훈)',
+    '김종호':'Kim Jong-ho (김종호)'
   };
   const fill = x => String(x).replace(/\{(church|pastor|denom)\}/g, (m,k) => EN[k]).replace(/\{n:([^}]+)\}/g, (m,k) => NAMES[k] || k);
   let LANG = 'ko';
@@ -1404,7 +1408,7 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
   ];
   // 전도회 임원진 — 이름이 정해지면 n:'' 칸에 채우면 됩니다
   const officers = {
-    '남전도회':  [{r:'회장',n:'신세정 집사',ne:`Deacon {n:신세정}`},{r:'부회장',n:''},{r:'총무',n:''},{r:'서기',n:''},{r:'회계',n:''}],
+    '남전도회':  [{r:'회장',n:'오영민',ne:`{n:오영민}`},{r:'부회장',n:''},{r:'총무',n:'권효안',ne:`{n:권효안}`},{r:'서기',n:'설효훈',ne:`{n:설효훈}`},{r:'회계',n:'김종호',ne:`{n:김종호}`}],
     '1여전도회': [{r:'회장',n:'조미영 권사',ne:`Senior Deaconess {n:조미영}`},{r:'부회장',n:''},{r:'총무',n:''},{r:'서기',n:''},{r:'회계',n:''}],
     '2여전도회': [{r:'회장',n:'손은희 권사',ne:`Senior Deaconess {n:손은희}`},{r:'부회장',n:''},{r:'총무',n:''},{r:'서기',n:''},{r:'회계',n:''}]
   };
