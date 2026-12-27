@@ -479,6 +479,13 @@ html[lang=en] .sched>div{grid-template-columns:12em minmax(0,1fr)}
 .jsheet a{display:block}
 .jsheet img{display:block;width:100%;height:auto;min-width:980px}
 .jubo .jhint{display:none}
+.jnav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.jnav button,.jnav select{font:inherit;font-weight:500;min-height:46px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.jnav button:hover:not(:disabled),.jnav select:hover{border-color:var(--blue);color:var(--blue-d)}
+.jnav button:disabled{opacity:.45;cursor:default}
+.jnav button:focus-visible,.jnav select:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.jkonly{margin:0 0 14px;color:var(--mute)}
+@media(max-width:600px){.jnav select{order:-1;flex:1 0 100%}.jnav button{flex:1}}
 @media(max-width:1000px){.jubo .jhint{display:block}}
 /* ===== 홈페이지 검색 ===== */
 .qbtn{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;flex:none;order:4}
@@ -622,28 +629,18 @@ html[lang=en] .menu .mdrop{padding:10px 8px}
 
 <section class="band jubo" id="jubo">
   <div class="wrap">
+    <!-- 날짜, 그림, PDF 링크는 아래 스크립트의 jubos 목록에서 저절로 만들어집니다. 새 주보는 그 목록 맨 위에 한 줄만 더합니다. -->
     <div class="head">
-      <div><h2 data-en="Weekly Bulletin">주보</h2><p class="lead" style="margin:10px 0 0"><span class="jdate" data-en="Sunday, December 27, 2026">2026년 12월 27일 주일</span> <span data-en="bulletin. Tap an image to see it full size.">주보입니다. 그림을 누르면 크게 볼 수 있습니다.</span></p></div>
-      <a class="more" data-l="ko" lang="ko" href="jubo/20261227.pdf" target="_blank" rel="noopener">PDF로 보기 →</a>
-      <a class="more" data-l="en" lang="en" href="jubo/20261227-en.pdf" target="_blank" rel="noopener">Open as PDF →</a>
+      <div><h2 data-en="Weekly Bulletin">주보</h2><p class="lead" style="margin:10px 0 0" aria-live="polite"><span class="jdate" id="j-date"></span> <span data-en="bulletin. Tap an image to see it full size.">주보입니다. 그림을 누르면 크게 볼 수 있습니다.</span></p></div>
+      <a class="more" id="j-pdf" href="#jubo" target="_blank" rel="noopener"></a>
     </div>
-    <!-- 한국어 화면에는 data-l="ko" 주보, 영어 화면에는 data-l="en" 주보가 나옵니다. 매주 PDF 링크와 그림을 두 언어 모두 바꿉니다. -->
-    <figure class="jsheet" data-l="ko" lang="ko">
-      <figcaption>예배 순서</figcaption>
-      <div class="jscroll"><a href="jubo/20261227-order.jpg" target="_blank" rel="noopener"><img src="jubo/20261227-order.jpg" width="3780" height="2100" loading="lazy" alt="2026년 12월 27일 주일 주보 순서면: 목자의 음성, 교회 비전, 주일예배 순서"></a></div>
-    </figure>
-    <figure class="jsheet" data-l="ko" lang="ko">
-      <figcaption>교회 소식</figcaption>
-      <div class="jscroll"><a href="jubo/20261227-news.jpg" target="_blank" rel="noopener"><img src="jubo/20261227-news.jpg" width="3780" height="2100" loading="lazy" alt="2026년 12월 27일 주일 주보 소식면: 교회 소식, 소그룹 사역 현황, 생명의 샘"></a></div>
-    </figure>
-    <figure class="jsheet" data-l="en" lang="en">
-      <figcaption>Order of worship</figcaption>
-      <div class="jscroll"><a href="jubo/20261227-order-en.jpg" target="_blank" rel="noopener"><img src="jubo/20261227-order-en.jpg" width="3780" height="2100" loading="lazy" alt="Bulletin for Sunday, December 27, 2026: sermon summary, church vision and order of worship"></a></div>
-    </figure>
-    <figure class="jsheet" data-l="en" lang="en">
-      <figcaption>Church news</figcaption>
-      <div class="jscroll"><a href="jubo/20261227-news-en.jpg" target="_blank" rel="noopener"><img src="jubo/20261227-news-en.jpg" width="3780" height="2100" loading="lazy" alt="Bulletin for Sunday, December 27, 2026: church news, small groups and devotional"></a></div>
-    </figure>
+    <div class="jnav">
+      <button type="button" id="j-prev" data-en="← Earlier">← 이전 주보</button>
+      <select id="j-pick"></select>
+      <button type="button" id="j-next" data-en="Later →">다음 주보 →</button>
+    </div>
+    <p class="small jkonly" id="j-konly" hidden>This bulletin is available in Korean only.</p>
+    <div id="j-sheets"></div>
     <p class="small jhint" data-en="On a small screen, swipe sideways to see the whole bulletin.">화면이 좁으면 옆으로 밀어서 주보 전체를 볼 수 있습니다.</p>
   </div>
 </section>
@@ -1582,7 +1579,7 @@ html[lang=en] .menu .mdrop{padding:10px 8px}
     };
     const tidy = s => s.replace(/\s+/g, ' ').trim();
     const htmlText = h => { const t = document.createElement('template'); t.innerHTML = h; t.content.querySelectorAll('img,svg,script,style').forEach(x => x.remove()); t.content.querySelectorAll('p,li,div,h4,h3,br,b,span,dt,dd').forEach(x => x.after(' ')); return tidy(t.content.textContent); };
-    const shown = el => { const l = el.closest('[data-l]'); return !(l && l.dataset.l !== LANG) && !el.closest('[hidden],svg,script,style,.lang,#nlist,#events-cards'); };
+    const shown = el => { const l = el.closest('[data-l]'); return !(l && l.dataset.l !== LANG) && !el.closest('[hidden],svg,script,style,.lang,.jnav,#nlist,#events-cards'); };
     const BLOCK = 'h1,h2,h3,h4,p,li,dt,dd,summary,.bl,.tr>div>b,.yl,.step,.smeta,.ghead,.num,.tg,.sub';
 
     // 찾을 글 모으기
@@ -1722,6 +1719,46 @@ html[lang=en] .menu .mdrop{padding:10px 8px}
     try { const q0 = new URLSearchParams(location.search).get('q'); if (q0) setTimeout(() => openQ(q0), 0); } catch (e) {}
   }
 
+  // ===== 주보 =====
+  // 새 주보는 맨 위에 한 줄을 더합니다. 지난 줄과 jubo/ 폴더의 지난 파일은 지우지 않습니다(지난 주보로 계속 열람).
+  // d: 주일 날짜. 파일은 jubo/날짜-order.jpg, 날짜-news.jpg, 날짜.pdf
+  // en: 영문 주보(날짜-order-en.jpg, 날짜-news-en.jpg, 날짜-en.pdf)가 있으면 true. 없으면 영어 화면에도 한글 주보가 나옵니다.
+  const jubos = [
+    {d:'20261227', en:true},
+    {d:'20261220', en:false},
+  ];
+  let juboAt = 0;
+  const juboDate = (d, l) => {
+    const y = +d.slice(0,4), m = +d.slice(4,6), day = +d.slice(6,8);
+    return l === 'en'
+      ? new Intl.DateTimeFormat('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric', timeZone:'UTC'}).format(Date.UTC(y, m-1, day))
+      : `${y}년 ${m}월 ${day}일 주일`;
+  };
+  const drawJubo = () => {
+    const $id = id => document.getElementById(id), en = LANG === 'en', j = jubos[juboAt];
+    const useEn = en && j.en, sfx = useEn ? '-en' : '', date = juboDate(j.d, LANG);
+    $id('j-date').textContent = date;
+    $id('j-pdf').href = `jubo/${j.d}${sfx}.pdf`;
+    $id('j-pdf').textContent = en ? 'Open as PDF →' : 'PDF로 보기 →';
+    $id('j-konly').hidden = !en || j.en;
+    $id('j-pick').setAttribute('aria-label', en ? 'Choose a bulletin by date' : '날짜로 주보 고르기');
+    $id('j-pick').innerHTML = jubos.map((x, i) => `<option value="${i}">${juboDate(x.d, LANG)}${i ? '' : en ? ' (latest)' : ' (최신)'}</option>`).join('');
+    $id('j-pick').value = juboAt;
+    $id('j-prev').disabled = juboAt === jubos.length - 1;
+    $id('j-next').disabled = juboAt === 0;
+    const sheets = en
+      ? [['order', 'Order of worship', `Bulletin for ${date}: sermon summary, church vision and order of worship`], ['news', 'Church news', `Bulletin for ${date}: church news, small groups and devotional`]]
+      : [['order', '예배 순서', `${date} 주보 순서면: 목자의 음성, 교회 비전, 주일예배 순서`], ['news', '교회 소식', `${date} 주보 소식면: 교회 소식, 소그룹 사역 현황, 생명의 샘`]];
+    $id('j-sheets').innerHTML = sheets.map(([k, cap, alt]) => {
+      const src = `jubo/${j.d}-${k}${sfx}.jpg`;
+      return `<figure class="jsheet"><figcaption>${cap}</figcaption><div class="jscroll"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" lang="${LANG}" width="3780" height="2100" loading="lazy" alt="${alt}"></a></div></figure>`;
+    }).join('');
+  };
+  const goJubo = i => { juboAt = Math.max(0, Math.min(jubos.length - 1, i)); drawJubo(); };
+  document.getElementById('j-pick').addEventListener('change', e => goJubo(+e.target.value));
+  document.getElementById('j-prev').addEventListener('click', () => goJubo(juboAt + 1));
+  document.getElementById('j-next').addEventListener('click', () => goJubo(juboAt - 1));
+
   // ===== 한국어 | English 전환 =====
   const swapStatic = () => {
     document.querySelectorAll('[data-en]').forEach(el => {
@@ -1743,7 +1780,7 @@ html[lang=en] .menu .mdrop{padding:10px 8px}
     document.title = LANG==='en' ? fill('{church}') : '김포사랑의교회 홈페이지';
     swapStatic();
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang===LANG));
-    drawNotices(curF); drawCards(); drawGroups();
+    drawNotices(curF); drawCards(); drawGroups(); drawJubo();
     if (dlg.classList.contains('open') && cur >= 0) render(cur);
     if (save) {
       try { localStorage.setItem('kps-lang', LANG); } catch (e) {}
@@ -1753,7 +1790,7 @@ html[lang=en] .menu .mdrop{padding:10px 8px}
   document.querySelector('.lang').addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (b) setLang(b.dataset.lang, true); });
   let first = 'ko';
   try { first = new URLSearchParams(location.search).get('lang') || localStorage.getItem('kps-lang') || 'ko'; } catch (e) {}
-  if (first === 'en') setLang('en', false); else swapStatic();
+  if (first === 'en') setLang('en', false); else { swapStatic(); drawJubo(); }
 }
 
 {const m=document.getElementById('cmap');const c=()=>{if(m.scrollWidth>m.clientWidth)m.scrollLeft=(m.scrollWidth*0.6)-m.clientWidth/2};addEventListener('load',c);c();}
