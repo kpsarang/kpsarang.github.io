@@ -22,7 +22,7 @@
    IDEA   교회 로고의 '펼친 성경': 왼쪽은 파란 면(글), 오른쪽은 벽돌 예배당 사진
    COLOUR 흰 바탕, 로고 파랑을 깊게 한 --field(넓은 면)와 --blue(글자·버튼), 로고 초록 --green, 예배당 벽돌색 --brick
    TYPE   IBM Plex Sans KR(제목·본문) + Noto Serif KR(말씀 구절)
-   LAYOUT 첫 화면 두 면 → 바로가기 → 시간표 → 공지 → 주보 → 소개(파란 면) → 훈련 → 행사 → 설교 → 공동체 → 헌금(파란 면) → 오시는 길 */
+   LAYOUT 첫 화면 두 면 → 바로가기 → 시간표 → 공지 → 주보 → 소개(파란 면) → 훈련 → 행사 → 설교 → 공동체 → 교우 소식 → 헌금(파란 면) → 오시는 길 */
 :root{color-scheme:light dark;
 --sans:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 --serif:"Noto Serif KR","Nanum Myeongjo",serif;
@@ -100,6 +100,7 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 @media(max-width:1240px){.menu a,.menu .mdrop{padding:0 9px;font-size:15px}.nav{gap:10px}}
 html[lang=en] .menu a,html[lang=en] .menu .mdrop{padding:0 9px;font-size:15px}
 @media(max-width:1100px){.nav{flex-wrap:wrap;padding-bottom:4px;gap:4px 12px}.brand{margin-right:auto;order:0}.lang{order:1}.qbtn{order:1;margin:0}.menu{order:2;flex:1 0 100%;margin:0 -9px}html{scroll-padding-top:120px}}
+@media(max-width:1260px){html[lang=en] .nav{flex-wrap:wrap;padding-bottom:4px;gap:4px 12px}html[lang=en] .brand{margin-right:auto;order:0}html[lang=en] .lang{order:1}html[lang=en] .qbtn{order:1;margin:0}html[lang=en] .menu{order:2;flex:1 0 100%;margin:0 -9px}html[lang=en]{scroll-padding-top:120px}}
 @media(max-width:600px){.nav{padding-top:8px}.brand{font-size:18px}.lang{padding-left:0;border:0;gap:10px}.lang button{font-size:14px}html[lang=en] .nav{column-gap:4px}html[lang=en] .brand{font-size:16px;gap:7px}html[lang=en] .lang{gap:8px}html[lang=en] .lang button{font-size:13px}}
 
 /* 첫 화면: 펼친 책처럼 글과 예배당 사진 두 면 */
@@ -201,6 +202,9 @@ html[lang=en] .sched>div{grid-template-columns:12.5em minmax(0,1fr) auto}
 .roles span{font-size:17px;font-weight:600}
 @media(max-width:1040px){.sched{padding:2px 18px}.sched>div,html[lang=en] .sched>div{grid-template-columns:minmax(0,1fr)}.sched .sd,.sched .st{grid-row:auto}.sched b,.sched .st,.sched .sn{grid-column:1}.sched .st{align-self:auto}}
 @media(max-width:600px){.nlist summary,html[lang=en] .nlist summary{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:16px 0}.ncat{grid-column:1;font-size:14px}.nt{grid-column:1;font-size:17px}.nd{grid-column:1;font-size:14px}.nx{grid-column:2;grid-row:1/4}.nbody,html[lang=en] .nbody{padding:0 0 24px}}
+
+/* 교우 소식 (목록 모양은 공지사항과 같음) */
+.members .sched{background:var(--panel)}
 
 /* 주보 */
 .jubo .jdate{font-weight:600;color:var(--ink)}
@@ -530,6 +534,7 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
       <a href="#events" data-en="Events">교회 행사</a>
       <a href="#sermon" data-en="Sermons">설교 말씀</a>
       <a href="#community" data-en="Community">공동체</a>
+      <a href="#members" data-en="Member News">교우 소식</a>
     </div>
     <button type="button" class="qbtn" id="q-open" aria-haspopup="dialog" title="홈페이지 검색 (단축키 /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-en="Search">검색</span></button>
     <div class="lang" role="group" aria-label="언어 Language"><button type="button" data-lang="ko" aria-pressed="true" lang="ko">한국어</button><button type="button" data-lang="en" aria-pressed="false" lang="en">English</button></div>
@@ -892,6 +897,15 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
   </div>
 </section>
 
+<section class="band members" id="members">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 data-en="Member News">교우 소식</h2><p class="lead" style="margin:10px 0 0" data-en="News from our members and their families. Please cheer them on and keep them in your prayers.">성도님과 가족의 소식을 나눕니다. 함께 응원하고 기도해 주세요.</p></div>
+    </div>
+    <div class="nlist" id="mlist"></div>
+  </div>
+</section>
+
 <section class="band offering" id="offering">
   <div class="wrap">
     <div>
@@ -1233,26 +1247,6 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
      b:`<p>성탄의 기쁨과 새해의 소망을 함께 나누는 예배와 행사에 가족, 이웃과 함께 오세요.</p>
         <div class="sched"><div><span class="sd">12월 20일(주일)</span><b>성탄주일 예배</b><span class="st">1·2·3부 예배 · 본당</span><span class="sn">성탄주일 예배와 함께 2027년 직분 임명이 있습니다.</span></div><div><span class="sd">12월 24일(목)</span><b>성탄전야 행사 · 성탄 이브 축하잔치</b><span class="st">오후 7:30 · 본당</span><span class="sn">앞서 오후 7:00에 사우사거리 일대에서 성탄 거리찬양을 합니다.</span></div><div><span class="sd">12월 25일(금)</span><b>성탄감사예배</b><span class="st">오전 10:40 · 본당</span><span class="sn">시온찬양대 특별찬양과 특별성찬식이 함께 있습니다.</span></div><div class="ny"><span class="sd">12월 31일(목)</span><b>송구영신예배</b><span class="st">오후 11:00 · 본당</span><span class="sn">한 해를 감사로 보내고 새해를 기도로 맞이합니다.</span></div><div class="ny"><span class="sd">1월 1일(금)</span><b>새해 기도회 · 오산리 기도원</b><span class="st">오후 1:30 교회 출발</span><span class="sn">새해 첫날 오산리 기도원에서 함께 기도합니다.</span></div><div class="ny"><span class="sd">1월 3일(주일)</span><b>신년감사예배 · 성찬식</b><span class="st">1·2·3부 예배 · 본당</span><span class="sn">새해 첫 주일, 감사예배와 성찬식으로 한 해를 시작합니다.</span></div><div class="ny"><span class="sd">1월 11일(월) ~ 16일(토)</span><b>새해감사 특별새벽기도회</b><span class="st">오전 4:50 · 본당</span><span class="sn">새해를 기도로 여는 특별새벽기도회입니다.</span></div></div>
         <p>문의 · 이수희 장로 <a href="tel:010-3215-6227">010-3215-6227</a></p>`},
-    {cat:'행사', open:true, t:'설유빈 뮤지컬 공연 〈산타와 빈양말〉', d:'2026.12.28', te:`{n:설유빈} in the Musical “Santa and the Empty Socks”`, be:`<p>{n:설유빈} from our church is on stage as Charlie in the family musical “Santa and the Empty Socks” (산타와 빈양말). Two performance days remain. Please come and cheer, and keep the show in your prayers.</p>
-        <div class="sched"><div><span class="sd">Dec 29 (Tue)</span><b>Santa and the Empty Socks</b><span class="st">11:00 AM · 2:00 PM</span><span class="sn">{n:설유빈} as Charlie</span></div><div><span class="sd">Dec 31 (Thu)</span><b>Santa and the Empty Socks</b><span class="st">11:00 AM · 2:00 PM</span><span class="sn">{n:설유빈} as Charlie · Final day</span></div></div>
-        <ul><li>Venue: Naru Art Center, Grand Theater (76 Neungdong-ro, Gwangjin-gu, Seoul)</li><li>Running time: about 70 minutes · Ages 24 months and up</li><li>Tickets: VIP (1st floor) ₩77,000 · S (2nd floor) ₩55,000</li></ul>
-        <p><a href="notices/20261228/yubin-schedule.jpg" target="_blank" rel="noopener"><img src="notices/20261228/yubin-schedule.jpg" width="756" height="1344" alt="Performance schedule for {n:설유빈} as Charlie (in Korean)" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;border-radius:var(--r)"></a></p>
-        <p><a href="https://nol.yanolja.com/ticket/products/26014935">Tickets and details (NOL) →</a></p>`,
-     b:`<p>우리 교회 설유빈이 가족뮤지컬 〈산타와 빈양말〉에서 찰리 역으로 무대에 섭니다. 남은 공연은 이틀입니다. 많이 오셔서 응원해 주시고 기도로 함께해 주세요.</p>
-        <div class="sched"><div><span class="sd">12월 29일(화)</span><b>산타와 빈양말</b><span class="st">오전 11:00 · 오후 2:00</span><span class="sn">설유빈 찰리 역 출연</span></div><div><span class="sd">12월 31일(목)</span><b>산타와 빈양말</b><span class="st">오전 11:00 · 오후 2:00</span><span class="sn">설유빈 찰리 역 출연 · 마지막 날</span></div></div>
-        <ul><li>장소: 나루아트센터 대공연장 (서울 광진구 능동로 76)</li><li>관람 시간: 약 70분 · 24개월 이상</li><li>관람료: VIP석(1층) 77,000원 · S석(2층) 55,000원</li></ul>
-        <p><a href="notices/20261228/yubin-schedule.jpg" target="_blank" rel="noopener"><img src="notices/20261228/yubin-schedule.jpg" width="756" height="1344" alt="유빈찰리 공연 일정표" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;border-radius:var(--r)"></a></p>
-        <p><a href="https://nol.yanolja.com/ticket/products/26014935">예매와 자세한 안내 (NOL 티켓) →</a></p>`},
-    {cat:'행사', open:true, t:'김동진 작가 참여 전시 《안개정원》', d:'2026.12.28', te:`Artist {n:김동진} in the Exhibition “Mist Garden”`, be:`<p>Artist {n:김동진}, son of Elder Emeritus {n:김을환}, is taking part in the exhibition “Mist Garden” (안개정원) at Gimpo Art Village. Four resident artists of the Gimpo Munye Changgo studio share the work they have made over the past year. Please come and see it with your family and neighbors.</p>
-        <div class="sched"><div><span class="sd">Dec 15 (Tue) – Jan 31 (Sun)</span><b>Mist Garden</b><span class="st">10:00 AM – 6:00 PM · Last entry 5:30 PM</span><span class="sn">Closed Mondays and Friday, January 1, 2027</span></div></div>
-        <ul><li>Venue: Gimpo Art Village, Art Center 2nd-floor gallery (170 Modamgongwon-ro, Gimpo)</li><li>Admission: free · All ages</li><li>Artists: {n:모지웅}, {n:신이피}, {n:김동진}, {n:김나현}</li><li>Works: photography, painting, video, installation and more</li></ul>
-        <p>Inquiries · <a href="tel:031-999-3971">031-999-3971</a></p>
-        <p><a href="https://www.gcf.or.kr/main/exh/view.do?mthd=EXH&exh_sn=1923" target="_blank" rel="noopener">Exhibition details (Gimpo Cultural Foundation, in Korean) →</a></p>`,
-     b:`<p>김을환 원로장로님의 아들인 김동진 작가가 김포아트빌리지에서 열리는 전시 《안개정원》에 참여하고 있습니다. 김포문예창고 입주작가 네 사람이 한 해 동안 작업한 작품을 선보이는 자리입니다. 가족, 이웃과 함께 관람하시고 많이 응원해 주세요.</p>
-        <div class="sched"><div><span class="sd">12월 15일(화) ~ 1월 31일(주일)</span><b>안개정원</b><span class="st">오전 10:00 ~ 오후 6:00 · 입장 마감 오후 5:30</span><span class="sn">매주 월요일과 2027년 1월 1일(금)은 쉽니다.</span></div></div>
-        <ul><li>장소: 김포아트빌리지 아트센터 2층 전시실 (김포시 모담공원로 170)</li><li>관람료: 무료 · 전체 관람</li><li>참여 작가: 모지웅, 신이피, 김동진, 김나현</li><li>작품: 사진, 회화, 영상, 설치 등</li></ul>
-        <p>문의 · <a href="tel:031-999-3971">031-999-3971</a></p>
-        <p><a href="https://www.gcf.or.kr/main/exh/view.do?mthd=EXH&exh_sn=1923" target="_blank" rel="noopener">전시 자세히 보기 (김포문화재단) →</a></p>`},
     {cat:'행사', t:'성탄전야 행운권 추첨 선물을 후원해 주세요', d:'2026.12.16', te:`Please donate gifts for the Christmas Eve lucky draw`, be:`<p>The Christmas Eve celebration on Thursday, December 24 at 7:30 PM includes a lucky draw. We want to share the joy of Christmas with gifts prepared by our members, so we warmly invite you to take part.</p>
         <ul><li>Price: around ₩10,000</li><li>Wrapping: please wrap it yourself (so the contents can’t be seen)</li><li>Where: under the Christmas tree on the church platform</li><li>By: before the event on December 24</li></ul>
         <p>A small gift brings great joy to the one who receives it. Thank you in advance for your love and participation.</p>
@@ -1288,16 +1282,44 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
     {cat:'안내', t:'교회 홈페이지 시범 운영', d:'2026.12.05', te:`Our website is in a trial run`, be:`<p>The {church} website is currently in a trial run. Church news and photos are still posted on our Naver Cafe as well.</p><p><a href="https://cafe.naver.com/kpsarang">cafe.naver.com/kpsarang</a></p>`,
      b:'<p>김포사랑의교회 홈페이지를 시범으로 운영하고 있습니다. 교회 소식과 사진은 지금처럼 네이버 카페에서도 계속 볼 수 있습니다.</p><p><a href="https://cafe.naver.com/kpsarang">cafe.naver.com/kpsarang</a></p>'}
   ];
+  // 교우 소식: 성도와 가족의 공연, 전시, 경조사 같은 개인 소식입니다. 교회 공지(notices)와 섞지 않고 여기에 넣습니다.
+  // 쓰는 법은 notices와 같습니다. 새 소식은 맨 위에 더하고, 새 분류를 쓰면 CAT_EN에 영어도 넣습니다.
+  const members = [
+    {cat:'공연', open:true, t:'설유빈 뮤지컬 공연 〈산타와 빈양말〉', d:'2026.12.28', te:`{n:설유빈} in the Musical “Santa and the Empty Socks”`, be:`<p>{n:설유빈} from our church is on stage as Charlie in the family musical “Santa and the Empty Socks” (산타와 빈양말). Two performance days remain. Please come and cheer, and keep the show in your prayers.</p>
+        <div class="sched"><div><span class="sd">Dec 29 (Tue)</span><b>Santa and the Empty Socks</b><span class="st">11:00 AM · 2:00 PM</span><span class="sn">{n:설유빈} as Charlie</span></div><div><span class="sd">Dec 31 (Thu)</span><b>Santa and the Empty Socks</b><span class="st">11:00 AM · 2:00 PM</span><span class="sn">{n:설유빈} as Charlie · Final day</span></div></div>
+        <ul><li>Venue: Naru Art Center, Grand Theater (76 Neungdong-ro, Gwangjin-gu, Seoul)</li><li>Running time: about 70 minutes · Ages 24 months and up</li><li>Tickets: VIP (1st floor) ₩77,000 · S (2nd floor) ₩55,000</li></ul>
+        <p><a href="notices/20261228/yubin-schedule.jpg" target="_blank" rel="noopener"><img src="notices/20261228/yubin-schedule.jpg" width="756" height="1344" alt="Performance schedule for {n:설유빈} as Charlie (in Korean)" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;border-radius:var(--r)"></a></p>
+        <p><a href="https://nol.yanolja.com/ticket/products/26014935">Tickets and details (NOL) →</a></p>`,
+     b:`<p>우리 교회 설유빈이 가족뮤지컬 〈산타와 빈양말〉에서 찰리 역으로 무대에 섭니다. 남은 공연은 이틀입니다. 많이 오셔서 응원해 주시고 기도로 함께해 주세요.</p>
+        <div class="sched"><div><span class="sd">12월 29일(화)</span><b>산타와 빈양말</b><span class="st">오전 11:00 · 오후 2:00</span><span class="sn">설유빈 찰리 역 출연</span></div><div><span class="sd">12월 31일(목)</span><b>산타와 빈양말</b><span class="st">오전 11:00 · 오후 2:00</span><span class="sn">설유빈 찰리 역 출연 · 마지막 날</span></div></div>
+        <ul><li>장소: 나루아트센터 대공연장 (서울 광진구 능동로 76)</li><li>관람 시간: 약 70분 · 24개월 이상</li><li>관람료: VIP석(1층) 77,000원 · S석(2층) 55,000원</li></ul>
+        <p><a href="notices/20261228/yubin-schedule.jpg" target="_blank" rel="noopener"><img src="notices/20261228/yubin-schedule.jpg" width="756" height="1344" alt="유빈찰리 공연 일정표" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;border-radius:var(--r)"></a></p>
+        <p><a href="https://nol.yanolja.com/ticket/products/26014935">예매와 자세한 안내 (NOL 티켓) →</a></p>`},
+    {cat:'전시', open:true, t:'김동진 작가 참여 전시 《안개정원》', d:'2026.12.28', te:`Artist {n:김동진} in the Exhibition “Mist Garden”`, be:`<p>Artist {n:김동진}, son of Elder Emeritus {n:김을환}, is taking part in the exhibition “Mist Garden” (안개정원) at Gimpo Art Village. Four resident artists of the Gimpo Munye Changgo studio share the work they have made over the past year. Please come and see it with your family and neighbors.</p>
+        <div class="sched"><div><span class="sd">Dec 15 (Tue) – Jan 31 (Sun)</span><b>Mist Garden</b><span class="st">10:00 AM – 6:00 PM · Last entry 5:30 PM</span><span class="sn">Closed Mondays and Friday, January 1, 2027</span></div></div>
+        <ul><li>Venue: Gimpo Art Village, Art Center 2nd-floor gallery (170 Modamgongwon-ro, Gimpo)</li><li>Admission: free · All ages</li><li>Artists: {n:모지웅}, {n:신이피}, {n:김동진}, {n:김나현}</li><li>Works: photography, painting, video, installation and more</li></ul>
+        <p>Inquiries · <a href="tel:031-999-3971">031-999-3971</a></p>
+        <p><a href="https://www.gcf.or.kr/main/exh/view.do?mthd=EXH&exh_sn=1923" target="_blank" rel="noopener">Exhibition details (Gimpo Cultural Foundation, in Korean) →</a></p>`,
+     b:`<p>김을환 원로장로님의 아들인 김동진 작가가 김포아트빌리지에서 열리는 전시 《안개정원》에 참여하고 있습니다. 김포문예창고 입주작가 네 사람이 한 해 동안 작업한 작품을 선보이는 자리입니다. 가족, 이웃과 함께 관람하시고 많이 응원해 주세요.</p>
+        <div class="sched"><div><span class="sd">12월 15일(화) ~ 1월 31일(주일)</span><b>안개정원</b><span class="st">오전 10:00 ~ 오후 6:00 · 입장 마감 오후 5:30</span><span class="sn">매주 월요일과 2027년 1월 1일(금)은 쉽니다.</span></div></div>
+        <ul><li>장소: 김포아트빌리지 아트센터 2층 전시실 (김포시 모담공원로 170)</li><li>관람료: 무료 · 전체 관람</li><li>참여 작가: 모지웅, 신이피, 김동진, 김나현</li><li>작품: 사진, 회화, 영상, 설치 등</li></ul>
+        <p>문의 · <a href="tel:031-999-3971">031-999-3971</a></p>
+        <p><a href="https://www.gcf.or.kr/main/exh/view.do?mthd=EXH&exh_sn=1923" target="_blank" rel="noopener">전시 자세히 보기 (김포문화재단) →</a></p>`}
+  ];
+
   const chev = '<svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
-  const CAT_EN = {'예배':'Worship','행사':'Events','모집':'Volunteers','안내':'Info'};
+  const CAT_EN = {'예배':'Worship','행사':'Events','모집':'Volunteers','안내':'Info','공연':'Performance','전시':'Exhibition'};
   notices.forEach(n => { if (n.be && n.be.includes('__IMG')) { const im = [...n.b.matchAll(/<img src="([^"]+)"/g)].map(x=>x[1]); n.be = n.be.replace(/__IMG(\d)__/g, (q,k) => im[+k]); } });
+  const newsRow = n =>
+    `<details${n.open?' open':''}><summary><span class="ncat${n.pin?' pin':''}">${n.pin?L('중요','Important'):L(n.cat,CAT_EN[n.cat])}</span><span class="nt">${L(n.t,n.te)}</span><span class="nd">${n.d}</span>${chev}</summary><div class="nbody">${L(n.b,n.be)}</div></details>`;
   let curF = '전체';
   const drawNotices = f => {
     curF = f;
-    document.getElementById('nlist').innerHTML = notices.filter(n => f==='전체' || n.cat===f).map(n =>
-      `<details${n.open?' open':''}><summary><span class="ncat${n.pin?' pin':''}">${n.pin?L('중요','Important'):L(n.cat,CAT_EN[n.cat])}</span><span class="nt">${L(n.t,n.te)}</span><span class="nd">${n.d}</span>${chev}</summary><div class="nbody">${L(n.b,n.be)}</div></details>`).join('');
+    document.getElementById('nlist').innerHTML = notices.filter(n => f==='전체' || n.cat===f).map(newsRow).join('');
   };
+  const drawMembers = () => { document.getElementById('mlist').innerHTML = members.map(newsRow).join(''); };
   drawNotices('전체');
+  drawMembers();
   document.querySelector('.nfilter').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     document.querySelectorAll('.nfilter button').forEach(x => x.setAttribute('aria-pressed', x===b));
@@ -1607,7 +1629,7 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
     };
     const tidy = s => s.replace(/\s+/g, ' ').trim();
     const htmlText = h => { const t = document.createElement('template'); t.innerHTML = h; t.content.querySelectorAll('img,svg,script,style').forEach(x => x.remove()); t.content.querySelectorAll('p,li,div,h4,h3,br,b,span,dt,dd').forEach(x => x.after(' ')); return tidy(t.content.textContent); };
-    const shown = el => { const l = el.closest('[data-l]'); return !(l && l.dataset.l !== LANG) && !el.closest('[hidden],svg,script,style,.lang,.jnav,#nlist,#events-cards'); };
+    const shown = el => { const l = el.closest('[data-l]'); return !(l && l.dataset.l !== LANG) && !el.closest('[hidden],svg,script,style,.lang,.jnav,#nlist,#mlist,#events-cards'); };
     const BLOCK = 'h1,h2,h3,h4,p,li,dt,dd,summary,.bl,.tr>div>b,.yl,.step,.smeta,.ghead,.num,.tg,.sub';
 
     // 찾을 글 모으기
@@ -1617,6 +1639,9 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
       // 공지사항 (분류 버튼과 상관없이 전부)
       const nsec = tidy($('notice').querySelector('h2').textContent);
       notices.forEach((n, i) => add(nsec, L(n.t, n.te), htmlText(L(n.b, n.be)), {notice: i}));
+      // 교우 소식
+      const msec = tidy($('members').querySelector('h2').textContent);
+      members.forEach((n, i) => add(msec, L(n.t, n.te), htmlText(L(n.b, n.be)), {member: i}));
       // 교회 행사 (자세히 보기 안의 글까지)
       const esec = tidy($('events').querySelector('h2').textContent);
       events.forEach(ev => {
@@ -1625,7 +1650,7 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
       });
       // 나머지 화면 글
       [...document.querySelectorAll('main > section'), document.querySelector('footer')].forEach(secEl => {
-        if (!secEl || secEl.id === 'notice' || secEl.id === 'events') return;
+        if (!secEl || ['notice', 'members', 'events'].includes(secEl.id)) return;
         const h2 = [...secEl.querySelectorAll('h2')].find(shown);
         const sec = secEl.tagName === 'FOOTER' ? L('교회 정보', 'Church info') : tidy(h2 ? h2.textContent : (secEl.getAttribute('aria-label') || ''));
         const blocks = new Map(); let h3 = '', h4 = '';
@@ -1694,6 +1719,7 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
         const d = $('nlist').children[g.notice]; if (d) goTo(d);
         return;
       }
+      if (g.member != null) { const d = $('mlist').children[g.member]; if (d) goTo(d); return; }
       if (g.el && g.el.isConnected) goTo(g.el);
     };
 
@@ -1808,7 +1834,7 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
     document.title = LANG==='en' ? fill('{church}') : '김포사랑의교회 홈페이지';
     swapStatic();
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang===LANG));
-    drawNotices(curF); drawCards(); drawGroups(); drawJubo();
+    drawNotices(curF); drawMembers(); drawCards(); drawGroups(); drawJubo();
     if (dlg.classList.contains('open') && cur >= 0) render(cur);
     if (save) {
       try { localStorage.setItem('kps-lang', LANG); } catch (e) {}
