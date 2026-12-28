@@ -205,6 +205,17 @@ html[lang=en] .sched>div{grid-template-columns:12.5em minmax(0,1fr) auto}
 
 /* 교우 소식 (목록 모양은 공지사항과 같음) */
 .members .sched{background:var(--panel)}
+.expo{display:grid;grid-template-columns:1.054fr 1fr 1fr;gap:8px;max-width:760px;margin:20px 0}
+.expo a{display:block;position:relative;aspect-ratio:7/5;border-radius:var(--r);overflow:hidden}
+.expo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.expo a:first-child{grid-row:1/4;aspect-ratio:auto}
+.expo a:nth-child(2){grid-column:2/4}
+.expo-bio{max-width:760px;margin:22px 0;padding-top:18px;border-top:1px solid var(--line)}
+.expo-bio h4{margin:0 0 10px;font-size:17px;font-weight:600}
+.expo-bio dl{display:grid;grid-template-columns:6em minmax(0,1fr);gap:10px 16px;margin:0;font-size:16px}
+.expo-bio dt{font-weight:600;color:var(--green)}
+.expo-bio dd{margin:0}
+@media(max-width:600px){.expo{grid-template-columns:1fr 1fr}.expo a:first-child{grid-row:auto;grid-column:1/3;width:56%;margin:0 auto;aspect-ratio:684/1860}.expo a:nth-child(2){grid-column:1/3}}
 
 /* 주보 */
 .jubo .jdate{font-weight:600;color:var(--ink)}
@@ -1295,14 +1306,20 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
         <ul><li>장소: 나루아트센터 대공연장 (서울 광진구 능동로 76)</li><li>관람 시간: 약 70분 · 24개월 이상</li><li>관람료: VIP석(1층) 77,000원 · S석(2층) 55,000원</li></ul>
         <p><a href="notices/20261228/yubin-schedule.jpg" target="_blank" rel="noopener"><img src="notices/20261228/yubin-schedule.jpg" width="756" height="1344" alt="유빈찰리 공연 일정표" loading="lazy" style="display:block;width:100%;max-width:360px;height:auto;border-radius:var(--r)"></a></p>
         <p><a href="https://nol.yanolja.com/ticket/products/26014935">예매와 자세한 안내 (NOL 티켓) →</a></p>`},
-    {cat:'전시', open:true, t:'김동진 작가 참여 전시 《안개정원》', d:'2026.12.28', te:`Artist {n:김동진} in the Exhibition “Mist Garden”`, be:`<p>Artist {n:김동진}, son of Elder Emeritus {n:김을환}, is taking part in the exhibition “Mist Garden” (안개정원) at Gimpo Art Village. Four resident artists of the Gimpo Munye Changgo studio share the work they have made over the past year. Please come and see it with your family and neighbors.</p>
+    {cat:'전시', open:true, t:'김동진 작가 참여 전시 《안개정원》', d:'2026.12.28', te:`Artist {n:김동진} in the Exhibition “Mist Garden”`, be:`<p>Artist {n:김동진}, son of Elder Emeritus {n:김을환}, is taking part in the exhibition “Mist Garden” (안개정원) at Gimpo Art Village. Four resident artists of the Gimpo Munye Changgo studio are sharing a year of work, and {n:김동진} is showing paintings of landscapes and people.</p>
+        <p>Admission is free through January 31. Please stop by with your family and neighbors, enjoy the works, and cheer the artist on.</p>
+        <div class="expo"><a href="notices/20261228/mist-cover.jpg" target="_blank" rel="noopener"><img src="notices/20261228/mist-cover.jpg" width="684" height="1860" alt="“Mist Garden” exhibition leaflet cover (in Korean)" loading="lazy"></a><a href="notices/20261228/mist-dongjin-1.jpg" target="_blank" rel="noopener"><img src="notices/20261228/mist-dongjin-1.jpg" width="1200" height="857" alt="Full view of the gallery with {n:김동진}’s paintings" loading="lazy"></a><a href="notices/20261228/mist-dongjin-2.jpg" target="_blank" rel="noopener"><img src="notices/20261228/mist-dongjin-2.jpg" width="592" height="422" alt="Landscape and figure paintings on the gallery walls" loading="lazy"></a><a href="notices/20261228/mist-dongjin-3.jpg" target="_blank" rel="noopener"><img src="notices/20261228/mist-dongjin-3.jpg" width="613" height="438" alt="Gallery view with a large multi-panel painting" loading="lazy"></a><a href="notices/20261228/mist-dongjin-4.jpg" target="_blank" rel="noopener"><img src="notices/20261228/mist-dongjin-4.jpg" width="592" height="422" alt="Three figure paintings" loading="lazy"></a><a href="notices/20261228/mist-dongjin-5.jpg" target="_blank" rel="noopener"><img src="notices/20261228/mist-dongjin-5.jpg" width="602" height="430" alt="Paintings of figures in the woods and on the road" loading="lazy"></a></div>
         <div class="sched"><div><span class="sd">Dec 15 (Tue) – Jan 31 (Sun)</span><b>Mist Garden</b><span class="st">10:00 AM – 6:00 PM · Last entry 5:30 PM</span><span class="sn">Closed Mondays and Friday, January 1, 2027</span></div></div>
         <ul><li>Venue: Gimpo Art Village, Art Center 2nd-floor gallery (170 Modamgongwon-ro, Gimpo)</li><li>Admission: free · All ages</li><li>Artists: {n:모지웅}, {n:신이피}, {n:김동진}, {n:김나현}</li><li>Works: photography, painting, video, installation and more</li></ul>
+        <div class="expo-bio"><h4>About {n:김동진}</h4><dl><dt>Education</dt><dd>BFA in Western Painting, Chugye University for the Arts (2015)<br>Master’s in Painting, Kookmin University Graduate School (2018)</dd><dt>Solo shows</dt><dd>“The End and the Beginning” (끝과 시작), “The Age of Loss” (상실의 시대) (2023)<br>“Light of Silence” (침묵의 빛) (2022)<br>“Shallow Breath” (얕은 숨), “Isolated Hope, Beyond” (고립된 희망, 너머) (2021)</dd><dt>Selections</dt><dd>Mimesis Museum AP open call (2024)<br>Arts Council Korea, first-time grant for young artists (2023)<br>POSCO Great Artist, emerging artist open call (2020)</dd><dt>Residencies</dt><dd>Gimpo Munye Changgo (2025–2026)<br>Artisti, 2nd term (2024) and 1st term (2018–2019)</dd></dl></div>
         <p>Inquiries · <a href="tel:031-999-3971">031-999-3971</a></p>
         <p><a href="https://www.gcf.or.kr/main/exh/view.do?mthd=EXH&exh_sn=1923" target="_blank" rel="noopener">Exhibition details (Gimpo Cultural Foundation, in Korean) →</a></p>`,
-     b:`<p>김을환 원로장로님의 아들인 김동진 작가가 김포아트빌리지에서 열리는 전시 《안개정원》에 참여하고 있습니다. 김포문예창고 입주작가 네 사람이 한 해 동안 작업한 작품을 선보이는 자리입니다. 가족, 이웃과 함께 관람하시고 많이 응원해 주세요.</p>
+     b:`<p>김을환 원로장로님의 아들인 김동진 작가가 김포아트빌리지에서 열리는 전시 《안개정원》에 참여하고 있습니다. 김포문예창고 입주작가 네 사람이 한 해 동안 이어 온 작업을 선보이는 자리로, 김동진 작가는 풍경과 사람을 담은 그림을 걸었습니다.</p>
+        <p>1월 31일까지 무료로 볼 수 있습니다. 가족, 이웃과 함께 들러 작품을 감상하시고 작가를 응원해 주세요.</p>
+        <div class="expo"><a href="notices/20261228/mist-cover.jpg" target="_blank" rel="noopener"><img src="notices/20261228/mist-cover.jpg" width="684" height="1860" alt="《안개정원》 전시 리플릿 표지" loading="lazy"></a><a href="notices/20261228/mist-dongjin-1.jpg" target="_blank" rel="noopener"><img src="notices/20261228/mist-dongjin-1.jpg" width="1200" height="857" alt="김동진 작가 전시 공간 전경" loading="lazy"></a><a href="notices/20261228/mist-dongjin-2.jpg" target="_blank" rel="noopener"><img src="notices/20261228/mist-dongjin-2.jpg" width="592" height="422" alt="들판 풍경과 인물을 그린 작품이 걸린 벽면" loading="lazy"></a><a href="notices/20261228/mist-dongjin-3.jpg" target="_blank" rel="noopener"><img src="notices/20261228/mist-dongjin-3.jpg" width="613" height="438" alt="여러 폭을 이어 그린 큰 작품이 보이는 전시 공간" loading="lazy"></a><a href="notices/20261228/mist-dongjin-4.jpg" target="_blank" rel="noopener"><img src="notices/20261228/mist-dongjin-4.jpg" width="592" height="422" alt="인물을 그린 작품 세 점" loading="lazy"></a><a href="notices/20261228/mist-dongjin-5.jpg" target="_blank" rel="noopener"><img src="notices/20261228/mist-dongjin-5.jpg" width="602" height="430" alt="숲과 길 위의 인물을 그린 작품들" loading="lazy"></a></div>
         <div class="sched"><div><span class="sd">12월 15일(화) ~ 1월 31일(주일)</span><b>안개정원</b><span class="st">오전 10:00 ~ 오후 6:00 · 입장 마감 오후 5:30</span><span class="sn">매주 월요일과 2027년 1월 1일(금)은 쉽니다.</span></div></div>
         <ul><li>장소: 김포아트빌리지 아트센터 2층 전시실 (김포시 모담공원로 170)</li><li>관람료: 무료 · 전체 관람</li><li>참여 작가: 모지웅, 신이피, 김동진, 김나현</li><li>작품: 사진, 회화, 영상, 설치 등</li></ul>
+        <div class="expo-bio"><h4>김동진 작가</h4><dl><dt>학력</dt><dd>추계예술대학교 서양화과 졸업 (2015)<br>국민대학교 일반대학원 회화전공 석사 졸업 (2018)</dd><dt>개인전</dt><dd>〈끝과 시작〉, 〈상실의 시대〉 (2023)<br>〈침묵의 빛〉 (2022)<br>〈얕은 숨〉, 〈고립된 희망, 너머〉 (2021)</dd><dt>수상·선정</dt><dd>미메시스 뮤지엄 AP 공모 (2024)<br>한국문화예술위원회 청년 예술가 생애 첫 지원 (2023)<br>POSCO Great Artist 신진작가 공모 (2020)</dd><dt>레지던시</dt><dd>김포문예창고 (2025–2026)<br>아티스티 2기 (2024), 1기 (2018–2019)</dd></dl></div>
         <p>문의 · <a href="tel:031-999-3971">031-999-3971</a></p>
         <p><a href="https://www.gcf.or.kr/main/exh/view.do?mthd=EXH&exh_sn=1923" target="_blank" rel="noopener">전시 자세히 보기 (김포문화재단) →</a></p>`}
   ];
