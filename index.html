@@ -481,6 +481,25 @@ html[lang=en] #cmap text.mch{font-size:15px}
 #o-list span.empty{font-weight:400;color:var(--mute)}
 
 /* 홈페이지 검색 */
+/* 기간 한정 안내 팝업 (#pop) */
+#pop{width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:var(--r);background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(6,24,40,.35);overflow-y:auto}
+#pop:focus{outline:none}
+#pop::backdrop{background:rgba(6,24,40,.6)}
+.pophead{padding:30px 28px 26px;background:var(--field);color:var(--field-ink)}
+.pophead p{margin:0;color:var(--field-mute);font-size:16px}
+.pophead h2{margin:4px 0 12px;font-size:clamp(30px,8vw,38px)}
+.pophead .popwhen{color:var(--field-ink);font-size:19px;font-weight:600}
+.popbody{padding:24px 28px 22px}
+.popbody p{margin:0 0 8px}
+.popbody .popkey{font-size:18px;font-weight:600;line-height:1.55}
+.popact{display:grid;gap:10px;margin-top:20px}
+.popact .btn{margin:0;justify-content:center;padding:0 16px;text-align:center}
+.popfoot{display:flex;border-top:1px solid var(--line)}
+.popfoot button{flex:1;min-height:52px;border:0;background:none;color:var(--mute);font:500 16px var(--sans);cursor:pointer}
+.popfoot button+button{border-left:1px solid var(--line);color:var(--ink);font-weight:600}
+.popfoot button:hover{background:var(--panel)}
+.popfoot button:focus-visible{outline-offset:-3px}
+
 #qdlg{position:fixed;inset:0;z-index:70;display:none;justify-items:center;align-items:start;padding:min(10vh,80px) 16px 16px;background:rgba(6,24,40,.6);overflow-y:auto}
 #qdlg.open{display:grid}
 .qbox{width:min(700px,100%);background:var(--bg);border-radius:var(--r);box-shadow:0 24px 60px rgba(6,24,40,.35);overflow:hidden}
@@ -1137,6 +1156,23 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
 </div>
 
 <!-- ===== 홈페이지 검색 창 ===== -->
+<!-- 기간 한정 안내 팝업: data-until(한국 시간) 이 지나면 저절로 안 뜹니다. 새 안내를 띄울 때는 data-id, data-until 과 글을 바꾸세요. -->
+<dialog id="pop" tabindex="-1" aria-labelledby="pop-title" data-id="songgu-2026" data-until="2027-01-01T00:00:00+09:00">
+  <div class="pophead">
+    <p data-en="Tonight at our church">감사와 소망으로 드리는</p>
+    <h2 id="pop-title" data-en="New Year’s Eve Service">송구영신예배</h2>
+    <p class="popwhen" data-en="Tonight, Thu Dec 31, 11:00 PM · Sanctuary">오늘 12월 31일(목) 밤 11시 · 본당</p>
+  </div>
+  <div class="popbody">
+    <p class="popkey" data-en="Please fill in your prayer request sheet before the service begins and hand it in during the offering.">기도제목지는 예배 시작 전에 작성하셔서, 오늘 예배 봉헌 순서 때 제출해 주세요.</p>
+    <div class="popact">
+      <a class="btn" id="pop-go" href="#notice" data-en="View prayer sheet &amp; order">기도제목지·예배 순서지 보기</a>
+      <a class="btn ghost" href="notices/20261231/prayer.pdf" target="_blank" rel="noopener" data-en="Print prayer sheet (PDF)">기도제목지 인쇄하기 (PDF)</a>
+    </div>
+  </div>
+  <div class="popfoot"><button type="button" id="pop-hide" data-en="Not again today">오늘은 그만 보기</button><button type="button" id="pop-close" data-en="Close">닫기</button></div>
+</dialog>
+
 <div id="qdlg" role="dialog" aria-modal="true" aria-label="홈페이지 검색">
   <div class="qbox">
     <div class="qform">
@@ -1881,6 +1917,24 @@ html[lang=en] .prog li{grid-template-columns:9em minmax(0,1fr)}
   let first = 'ko';
   try { first = new URLSearchParams(location.search).get('lang') || localStorage.getItem('kps-lang') || 'ko'; } catch (e) {}
   if (first === 'en') setLang('en', false); else { swapStatic(); drawJubo(); }
+
+  // ===== 기간 한정 안내 팝업 =====
+  {
+    const pop = document.getElementById('pop'), key = 'kps-pop-' + pop?.dataset.id;
+    let hidden = false, asked = false;
+    try { hidden = localStorage.getItem(key) === '1'; asked = new URLSearchParams(location.search).has('q'); } catch (e) {}
+    if (pop?.showModal && !hidden && !asked && Date.now() < Date.parse(pop.dataset.until)) {
+      const lock = on => { document.body.style.overflow = on ? 'hidden' : ''; };
+      pop.addEventListener('close', () => lock(false));
+      pop.addEventListener('keydown', e => e.stopPropagation()); // 뒤쪽 검색 단축키가 열리지 않게
+      pop.addEventListener('click', e => { if (e.target === pop) pop.close(); });
+      document.getElementById('pop-close').addEventListener('click', () => pop.close());
+      document.getElementById('pop-hide').addEventListener('click', () => { try { localStorage.setItem(key, '1'); } catch (e) {} pop.close(); });
+      document.getElementById('pop-go').addEventListener('click', () => { lock(false); pop.close(); const d = document.querySelector('#nlist details'); if (d) d.open = true; });
+      pop.showModal(); lock(true);
+      pop.focus({preventScroll:true});
+    }
+  }
 }
 
 {const m=document.getElementById('cmap');const c=()=>{if(m.scrollWidth>m.clientWidth)m.scrollLeft=(m.scrollWidth*0.6)-m.clientWidth/2};addEventListener('load',c);c();}
